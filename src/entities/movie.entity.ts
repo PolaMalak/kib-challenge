@@ -10,7 +10,7 @@ import {
 import { Genre } from './genre.entity';
 import { Rating } from './rating.entity';
 import { Watchlist } from './watchlist.entity';
-import { EMovieStatus } from 'src/types/enums/movie-status.enum';
+import { EMovieStatus } from '../types/enums/movie-status.enum';
 
 @Entity('movies')
 export class Movie {

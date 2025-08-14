@@ -8,7 +8,7 @@ import {
 } from 'typeorm';
 import { Movie } from './movie.entity';
 import { User } from './user.entity';
-import { EWatchlistStatus } from 'src/types/enums/watchlist-status.enum';
+import { EWatchlistStatus } from '../types/enums/watchlist-status.enum';
 
 @Entity('watchlists')
 export class Watchlist {

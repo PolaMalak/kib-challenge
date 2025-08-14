@@ -7,7 +7,7 @@ import {
 } from 'typeorm';
 import { Movie } from './movie.entity';
 import { User } from './user.entity';
-import { ERatingSource } from 'src/types/enums/rating-source.enum';
+import { ERatingSource } from '../types/enums/rating-source.enum';
 
 @Entity('ratings')
 export class Rating {
@@ -15,13 +15,13 @@ export class Rating {
   id: string;
 
   @Column()
-  value: number; // Rating value from 0 to 10
+  value: number;
 
   @Column({ type: 'text' })
   source: ERatingSource;
 
   @Column({ nullable: true })
-  userId: string; // For user ratings
+  userId: string;
 
   @Column({ nullable: true })
   comment: string;

@@ -6,11 +6,12 @@ export default registerAs('app', () => ({
 }));
 
 export const databaseConfig = registerAs('database', () => ({
-  type: 'sqlite',
+  type: process.env.DATABASE_TYPE || 'sqlite',
   database: process.env.DATABASE_URL || './data/movies.db',
-  entities: [__dirname + '/../entities/*.entity{.ts,.js}'],
-  synchronize: process.env.NODE_ENV === 'development',
-  logging: process.env.NODE_ENV === 'development',
+  entities: [__dirname + '/entities/*.entity{.ts,.js}'],
+  migrations: [__dirname + '/database/migrations/*.ts'],
+  synchronize: false,
+  logging: false,
 }));
 
 export const tmdbConfig = registerAs('tmdb', () => ({

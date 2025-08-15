@@ -1,19 +1,21 @@
 import { Module } from '@nestjs/common';
-import { ConfigModule, ConfigService } from '@nestjs/config';
-import { TypeOrmModule } from '@nestjs/typeorm';
+import { ConfigModule } from '@nestjs/config';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { Movie } from './entities/movie.entity';
-import { Genre } from './entities/genre.entity';
-import { Rating } from './entities/rating.entity';
-import { Watchlist } from './entities/watchlist.entity';
-import { User } from './entities/user.entity';
 import configuration, {
   databaseConfig,
   tmdbConfig,
   authConfig,
 } from './config/configuration';
 import { DatabaseModule } from './database/database.module';
+import { AuthModule } from './auth/auth.module';
+import { TmdbModule } from './tmdb/tmdb.module';
+import { CacheModule } from './cache/cache.module';
+import { MovieModule } from './movie/movie.module';
+import { GenreModule } from './genre/genre.module';
+import { RatingModule } from './rating/rating.module';
+import { WatchlistModule } from './watchlist/watchlist.module';
+import { AdminModule } from './admin/admin.module';
 
 @Module({
   controllers: [AppController],
@@ -24,18 +26,14 @@ import { DatabaseModule } from './database/database.module';
       isGlobal: true,
     }),
     DatabaseModule,
-    TypeOrmModule.forRootAsync({
-      imports: [ConfigModule],
-      useFactory: (configService: ConfigService) => ({
-        type: 'sqlite',
-        database: configService.get('database.database'),
-        entities: [__dirname + '/entities/*.entity{.ts,.js}'],
-        synchronize: configService.get('app.nodeEnv') === 'development',
-        logging: configService.get('app.nodeEnv') === 'development',
-      }),
-      inject: [ConfigService],
-    }),
-    TypeOrmModule.forFeature([Movie, Genre, Rating, Watchlist, User]),
+    AuthModule,
+    TmdbModule,
+    CacheModule,
+    MovieModule,
+    GenreModule,
+    RatingModule,
+    WatchlistModule,
+    AdminModule,
   ],
 })
 export class AppModule {}

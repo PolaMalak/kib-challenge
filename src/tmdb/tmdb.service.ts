@@ -106,7 +106,7 @@ export class TmdbService {
       adult: tmdbMovie.adult || false,
       genreIds: tmdbMovie.genres.map((genre) => genre.id) || [],
       status,
-      isSynced: false,
+      isSynced: true,
     };
   }
 

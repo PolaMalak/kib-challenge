@@ -29,7 +29,6 @@ export class MovieService {
     private readonly movieRepository: Repository<Movie>,
     @InjectRepository(Rating)
     private readonly ratingRepository: Repository<Rating>,
-    @InjectRepository(Watchlist)
     private readonly tmdbService: TmdbService,
     private readonly cacheService: CacheService,
     private readonly genreService: GenreService,

@@ -1,5 +1,5 @@
 import { Request as ExpressRequest } from 'express';
-import { EUserRole } from 'src/entities/user.entity';
+import { EUserRole } from '../../entities/user.entity';
 
 export interface IRequestWithUser extends ExpressRequest {
   user: {

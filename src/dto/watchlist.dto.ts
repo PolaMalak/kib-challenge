@@ -9,7 +9,7 @@ import {
   Max,
 } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
-import { EWatchlistStatus } from 'src/types/enums/watchlist-status.enum';
+import { EWatchlistStatus } from '../types/enums/watchlist-status.enum';
 
 export class CreateWatchlistDto {
   @ApiProperty({ description: 'Movie ID' })

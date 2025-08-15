@@ -26,7 +26,7 @@ import { CreateWatchlistDto, UpdateWatchlistDto } from '../dto/watchlist.dto';
 import { Watchlist } from '../entities/watchlist.entity';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { EWatchlistStatus } from '../types/enums/watchlist-status.enum';
-import * as requestUserInterface from 'src/types/interfaces/request-user.interface';
+import * as requestUserInterface from '../types/interfaces/request-user.interface';
 
 @ApiTags('watchlists')
 @Controller('watchlists')

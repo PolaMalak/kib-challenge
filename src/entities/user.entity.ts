@@ -5,6 +5,7 @@ import {
   CreateDateColumn,
   UpdateDateColumn,
   OneToMany,
+  Index,
 } from 'typeorm';
 import { Rating } from './rating.entity';
 import { Watchlist } from './watchlist.entity';
@@ -20,6 +21,7 @@ export class User {
   id: string;
 
   @Column({ unique: true })
+  @Index()
   email: string;
 
   @Column()

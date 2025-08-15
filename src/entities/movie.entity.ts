@@ -6,6 +6,7 @@ import {
   UpdateDateColumn,
   ManyToOne,
   OneToMany,
+  Index,
 } from 'typeorm';
 import { Genre } from './genre.entity';
 import { Rating } from './rating.entity';
@@ -18,6 +19,7 @@ export class Movie {
   id: string;
 
   @Column({ unique: true })
+  @Index()
   tmdbId: number;
 
   @Column()
@@ -32,12 +34,14 @@ export class Movie {
   @Column({ nullable: true })
   backdropPath: string;
 
+  @Index()
   @Column({ type: 'decimal', precision: 3, scale: 1, nullable: true })
   rating: number;
 
   @Column({ type: 'integer', nullable: true })
   voteCount: number;
 
+  @Index()
   @Column({ type: 'date', nullable: true })
   releaseDate: Date;
 
@@ -50,6 +54,7 @@ export class Movie {
   @Column({ type: 'simple-array', nullable: true })
   genreIds: number[];
 
+  @Index()
   @Column({ type: 'text', default: EMovieStatus.POPULAR })
   status: EMovieStatus;
 

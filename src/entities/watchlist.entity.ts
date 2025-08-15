@@ -5,6 +5,7 @@ import {
   CreateDateColumn,
   UpdateDateColumn,
   ManyToOne,
+  Index,
 } from 'typeorm';
 import { Movie } from './movie.entity';
 import { User } from './user.entity';
@@ -15,9 +16,11 @@ export class Watchlist {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
+  @Index()
   @Column()
   userId: string;
 
+  @Index()
   @Column({
     type: 'text',
     default: EWatchlistStatus.WANT_TO_WATCH,

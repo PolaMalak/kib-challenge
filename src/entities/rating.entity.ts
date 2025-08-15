@@ -4,6 +4,7 @@ import {
   Column,
   CreateDateColumn,
   ManyToOne,
+  Index,
 } from 'typeorm';
 import { Movie } from './movie.entity';
 import { User } from './user.entity';
@@ -15,11 +16,14 @@ export class Rating {
   id: string;
 
   @Column()
+  @Index()
   value: number;
 
+  @Index()
   @Column({ type: 'text' })
   source: ERatingSource;
 
+  @Index()
   @Column({ nullable: true })
   userId: string;
 

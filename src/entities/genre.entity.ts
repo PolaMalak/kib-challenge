@@ -5,6 +5,7 @@ import {
   CreateDateColumn,
   UpdateDateColumn,
   ManyToMany,
+  Index,
 } from 'typeorm';
 import { Movie } from './movie.entity';
 
@@ -14,8 +15,10 @@ export class Genre {
   id: string;
 
   @Column({ unique: true })
+  @Index()
   tmdbId: number;
 
+  @Index()
   @Column()
   name: string;
 

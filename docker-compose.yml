@@ -1,0 +1,36 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: kib_challenge_task
+    restart: always
+    ports:
+      - '${PORT}:${PORT}'
+    volumes:
+      - ./data:/app/data
+    env_file:
+      - .env
+    depends_on:
+      - sqlite
+      # - redis
+
+  sqlite:
+    image: nouchka/sqlite3:latest
+    container_name: sqlite_db
+    volumes:
+      - ./data:/app/data
+    stdin_open: true
+    tty: true
+
+  # Optional Redis cache
+  # redis:
+  #   image: redis:alpine
+  #   container_name: redis_cache
+  #   ports:
+  #     - "6379:6379"
+  #   volumes:
+  #     - redis_data:/data
+
+volumes:
+  redis_data:

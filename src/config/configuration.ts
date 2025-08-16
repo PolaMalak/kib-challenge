@@ -1,4 +1,5 @@
 import { registerAs } from '@nestjs/config';
+import { join } from 'path';
 
 export default registerAs('app', () => ({
   port: parseInt(process.env.PORT || '8080', 10),
@@ -8,8 +9,8 @@ export default registerAs('app', () => ({
 export const databaseConfig = registerAs('database', () => ({
   type: process.env.DATABASE_TYPE || 'sqlite',
   database: process.env.DATABASE_URL || './data/movies.db',
-  entities: [__dirname + '/entities/*.entity{.ts,.js}'],
-  migrations: [__dirname + '/database/migrations/*.ts'],
+  entities: [join(__dirname, '../**/*.entity{.ts,.js}')],
+  migrations: [join(__dirname, '../database/migrations/*{.ts,.js}')],
   synchronize: false,
   logging: false,
 }));

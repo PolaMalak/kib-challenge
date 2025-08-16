@@ -63,9 +63,6 @@ data/
 # Docker
 .dockerignore
 
-# Environment files
-.env
-.env.*
 
 # IDE
 .vscode/
